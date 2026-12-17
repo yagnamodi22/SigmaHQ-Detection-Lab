@@ -1,0 +1,19 @@
+<group name="sigma,windows,sysmon,">
+
+  <rule id="100101" level="12">
+    <if_sid>92057</if_sid>
+
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe$</field>
+
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)-EncodedCommand</field>
+
+    <description>SigmaHQ: Suspicious Encoded PowerShell Execution Detected</description>
+
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+
+    <group>sigma_detection,powershell,</group>
+  </rule>
+
+</group>

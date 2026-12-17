@@ -1,0 +1,22 @@
+title: Windows Local Administrators Group Modification
+id: 93b5c8a1-7e42-4f19-9d63-2a8b5c7e1043
+status: test
+description: Detects a member added to the local Administrators group.
+author: Yagna Modi
+date: 2026-12-17
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+falsepositives:
+    - Authorized administrative activity
+    - Legitimate user privilege assignment
+level: high
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.007

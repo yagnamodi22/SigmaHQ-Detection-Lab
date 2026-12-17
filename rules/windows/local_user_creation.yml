@@ -1,0 +1,25 @@
+title: Windows Local User Account Creation
+id: 6e32d0c1-7a84-4b93-9f25-18c67e2d405a
+status: experimental
+description: Detects user account creation on a monitored Windows endpoint.
+author: Yagna Modi
+date: 2026-12-16
+
+tags:
+    - attack.persistence
+    - attack.t1136.001
+
+logsource:
+    product: windows
+    service: security
+
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+
+falsepositives:
+    - Authorized administrator activity
+    - Legitimate user account provisioning
+
+level: medium

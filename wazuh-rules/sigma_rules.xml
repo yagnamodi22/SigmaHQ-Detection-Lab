@@ -1,0 +1,53 @@
+<group name="sigma,windows,sysmon,">
+
+    <rule id="100101" level="12">
+        <if_sid>92057</if_sid>
+
+        <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe$</field>
+
+        <field name="win.eventdata.commandLine" type="pcre2">(?i)-EncodedCommand</field>
+
+        <description>SigmaHQ: Suspicious Encoded PowerShell Execution Detected</description>
+
+        <mitre>
+            <id>T1059.001</id>
+        </mitre>
+
+        <group>sigma_detection,powershell,</group>
+    </rule>
+
+</group>
+
+<group name="sigma,windows,windows_security,">
+
+    <rule id="100102" level="8">
+        <if_sid>60109</if_sid>
+
+        <field name="win.system.eventID" type="pcre2">^4720$</field>
+
+        <description>SigmaHQ: Windows User Account Creation Detected</description>
+
+        <mitre>
+            <id>T1136.001</id>
+        </mitre>
+
+        <group>sigma_detection,account_creation,</group>
+    </rule>
+
+    <rule id="100103" level="12">
+        <if_sid>60154</if_sid>
+
+        <field name="win.system.eventID">^4732$</field>
+
+        <field name="win.eventdata.targetSid">^S-1-5-32-544$</field>
+
+        <description>SigmaHQ: Windows Local Administrators Group Modification Detected</description>
+
+        <mitre>
+            <id>T1098</id>
+        </mitre>
+
+        <group>sigma_detection,privilege_escalation,</group>
+    </rule>
+
+</group>

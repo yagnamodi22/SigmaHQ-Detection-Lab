@@ -1,0 +1,1 @@
+data.win.eventdata.image:*\\powershell.exe AND data.win.eventdata.commandLine:*\-EncodedCommand*

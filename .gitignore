@@ -1,0 +1,34 @@
+# Original SigmaHQ repository
+/sigma/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Backup and temporary files
+*.bak
+*.tmp
+*.swp
+
+# Sensitive configuration files
+.env
+.env.*
+*.pem
+*.key
+
+# Raw test logs
+/test-logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.vscode/
+.idea/
